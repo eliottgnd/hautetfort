@@ -18,11 +18,14 @@ npm run dev
 - `app/globals.css` : toute la mise en forme
 - `public/assets/images/` : les photos
 
-Les animations (défilement lissé Lenis, apparitions GSAP) sont toutes dans
-`app/components/Animations.jsx`. Dans les pages, on les déclenche avec trois
-attributs : `data-monte` (le titre monte de derrière son masque),
-`data-entre` (le bloc apparaît en montant) et `data-net` (la photo passe du
-flou au net).
+Les animations (défilement lissé Lenis, apparitions GSAP, rideau entre
+les pages) sont toutes dans `app/components/Animations.jsx`. Dans les pages,
+on les déclenche avec des attributs :
+
+- `data-monte` : le titre monte de derrière son masque (`.masque`)
+- `data-entre` : le bloc apparaît en montant
+- `data-net` : la photo passe du flou au net (sur un `.cadre` qui la rogne)
+- `data-parallaxe` : la photo glisse un peu moins vite que la page
 
 ## Déploiement
 

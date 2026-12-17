@@ -39,7 +39,7 @@ export default function Accompagnement() {
         </p></div>
       </header>
 
-      <div className="photo-large" data-net>
+      <div className="photo-large" data-net data-parallaxe>
         <img src="/assets/images/kevin.jpeg" alt="Kévin, fondateur de Haut et Fort" />
       </div>
 

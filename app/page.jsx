@@ -127,7 +127,7 @@ export default function Home() {
         </p></div>
       </header>
 
-      <div className="photo-large" data-net>
+      <div className="photo-large" data-net data-parallaxe>
         <img src="/assets/images/mission.jpg" alt="Un atelier Haut et Fort" />
       </div>
 
@@ -158,7 +158,9 @@ export default function Home() {
       <section className="section" data-entre>
         <p className="label">En ce moment</p>
         <div className="evenement">
-          <img src="/assets/images/en-ce-moment.jpeg" alt="Atelier d'éloquence" />
+          <div className="cadre cadre--affiche" data-net>
+            <img src="/assets/images/en-ce-moment.jpeg" alt="Atelier d'éloquence" />
+          </div>
           <div>
             <h2 className="titre-section">Atelier d'éloquence</h2>
             <dl className="infos">
@@ -210,7 +212,9 @@ export default function Home() {
         <div className="fondateurs">
           {fondateurs.map((f) => (
             <article key={f.nom}>
-              <img src={f.photo} alt={f.nom} loading="lazy" />
+              <div className="cadre" data-net>
+                <img src={f.photo} alt={f.nom} loading="lazy" />
+              </div>
               <h3 className="titre-ligne">{f.nom}</h3>
               <p className="texte">{f.texte}</p>
               <a href={f.linkedin} target="_blank" rel="noopener noreferrer" className="action">
