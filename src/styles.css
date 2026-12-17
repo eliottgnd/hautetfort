@@ -1,0 +1,586 @@
+/* Haut et Fort — repris du système de design d'Ashenstar :
+   papier crème, encre, deux gris, une seule couleur d'accent (la braise)
+   pour ce sur quoi on clique et les titres de section. Police système,
+   deux graisses (400 et 500), beaucoup de vide. */
+
+:root {
+  --encre: #0a0a0b;
+  --gris: #6e6e73;
+  --gris-clair: #8a8a8e;
+  --filet: #e3e0da;
+  --papier: #f7f5f2;
+  --fond-ui: #edeae4;
+  --braise: #f4491c;
+  --braise-texte: #d63a12;
+  --braise-sombre: #a82c0c;
+
+  --police: -apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --pad-x: max(24px, 8vw);
+  --mesure: 720px;
+  --page: 1120px;
+  --rayon: 28px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--braise-texte);
+  outline-offset: 4px;
+}
+
+/* --- Gabarit --- */
+.page {
+  max-width: calc(var(--page) + 2 * var(--pad-x));
+  margin-inline: auto;
+  padding: 48px var(--pad-x) 0;
+}
+
+.marque {
+  display: block;
+  width: 64px;
+  margin: 0 auto;
+}
+
+.section {
+  padding-block: clamp(64px, 10vw, 120px);
+  scroll-margin-top: 24px;
+}
+
+.section--large {
+  padding-bottom: clamp(96px, 14vw, 160px);
+}
+
+/* --- Typographie --- */
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--braise-texte);
+  margin-bottom: 20px;
+}
+
+.titre-hero {
+  font-size: clamp(44px, 8vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.titre-section {
+  max-width: var(--mesure);
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.titre-ligne {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.chapeau {
+  max-width: 560px;
+  margin-top: 28px;
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--gris);
+}
+
+.texte {
+  color: var(--gris);
+}
+
+.texte--mesure {
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+.numero {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gris-clair);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Le mot d'action : pas de bouton, la braise suffit. --- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 36px;
+}
+
+.action {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--braise-texte);
+  transition: color 0.25s ease;
+}
+
+.action:hover {
+  color: var(--braise-sombre);
+}
+
+/* --- Ouverture --- */
+.hero {
+  padding-block: clamp(72px, 12vw, 140px) clamp(48px, 7vw, 80px);
+  text-align: center;
+}
+
+.hero .chapeau {
+  margin-inline: auto;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.photo-large {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--rayon);
+}
+
+/* --- Citation --- */
+.citation {
+  padding-top: clamp(80px, 12vw, 140px);
+  text-align: center;
+}
+
+.citation blockquote {
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.citation figcaption {
+  margin-top: 16px;
+  color: var(--gris);
+}
+
+/* --- Listes numérotées (à propos, déroulé d'une séance) --- */
+.points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+  margin-top: 56px;
+}
+
+.points li {
+  display: grid;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--filet);
+}
+
+.liste {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin-top: 32px;
+}
+
+.liste li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.liste li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--braise);
+}
+
+/* --- En ce moment --- */
+.evenement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.evenement img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--rayon);
+}
+
+.infos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 32px;
+  margin-top: 28px;
+}
+
+.infos dt {
+  font-weight: 500;
+}
+
+.infos dd {
+  color: var(--gris);
+}
+
+/* --- Offres : une liste qu'on déplie --- */
+.offres {
+  margin-top: 48px;
+  border-bottom: 1px solid var(--filet);
+}
+
+.offre {
+  border-top: 1px solid var(--filet);
+}
+
+.offre summary,
+.offre-lien {
+  display: grid;
+  grid-template-columns: 40px 1fr 24px;
+  align-items: center;
+  gap: 16px;
+  padding-block: 24px;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s ease;
+}
+
+.offre summary::-webkit-details-marker {
+  display: none;
+}
+
+.offre summary:hover,
+.offre-lien:hover {
+  color: var(--braise-texte);
+}
+
+.plus {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  justify-self: end;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.offre[open] .plus::after {
+  transform: rotate(0deg);
+}
+
+.fleche {
+  justify-self: end;
+  color: var(--braise-texte);
+}
+
+.offre-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 40px;
+  padding: 0 0 40px 56px;
+}
+
+.offre-corps img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.details {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+/* --- Fondateurs --- */
+.fondateurs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+}
+
+.fondateurs article {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.fondateurs img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--rayon);
+  margin-bottom: 12px;
+}
+
+/* --- Galerie : une bande qu'on fait défiler --- */
+.galerie {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* La bande déborde jusqu'aux bords de l'écran, mais commence alignée
+     sur le texte. */
+  --bord: max(var(--pad-x), calc(50vw - var(--page) / 2));
+  margin-inline: calc(50% - 50vw);
+  padding: 0 var(--bord) 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--filet) transparent;
+}
+
+.galerie img {
+  flex: none;
+  height: clamp(240px, 36vw, 420px);
+  width: auto;
+  border-radius: 20px;
+  scroll-snap-align: start;
+  scroll-margin-left: var(--bord);
+}
+
+/* --- Témoignage --- */
+.temoignage {
+  max-width: var(--mesure);
+}
+
+.temoignage blockquote {
+  display: grid;
+  gap: 16px;
+  color: var(--gris);
+}
+
+.temoignage-accroche {
+  font-size: clamp(24px, 3.4vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--encre);
+  margin-bottom: 8px;
+}
+
+.temoignage figcaption {
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gris-clair);
+}
+
+/* --- Pied de page : l'encre en aplat --- */
+.pied {
+  background: var(--encre);
+  color: var(--papier);
+  padding: 96px var(--pad-x) 120px;
+  scroll-margin-top: 0;
+}
+
+.pied-grille,
+.pied-bas {
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+.pied-grille {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 48px;
+}
+
+.label--clair {
+  color: var(--braise);
+}
+
+.pied-texte {
+  max-width: 340px;
+  color: rgba(247, 245, 242, 0.62);
+}
+
+.pied-liste {
+  display: grid;
+  gap: 8px;
+  color: rgba(247, 245, 242, 0.62);
+}
+
+.pied a {
+  color: var(--papier);
+  transition: color 0.25s ease;
+}
+
+.pied a:hover {
+  color: var(--braise);
+}
+
+.pied-bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(247, 245, 242, 0.14);
+  font-size: 13px;
+  color: rgba(247, 245, 242, 0.45);
+}
+
+/* --- Le quai : la barre noire qui flotte en bas --- */
+.quai {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 54px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  background: var(--encre);
+  box-shadow: 0 0 0 1px rgba(247, 245, 242, 0.12), 0 18px 44px -18px rgba(10, 10, 11, 0.55);
+  white-space: nowrap;
+}
+
+.quai-mot {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--papier);
+  padding: 16px 2px;
+  transition: opacity 0.25s var(--ease);
+}
+
+.quai-mot:hover {
+  opacity: 0.62;
+}
+
+.quai-separation {
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* --- Apparition : un seul type sur tout le site. --- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.js .reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --- Mobile --- */
+@media (max-width: 767px) {
+  .page {
+    padding-top: 32px;
+  }
+
+  .photo-large {
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+  }
+
+  .points,
+  .fondateurs,
+  .evenement,
+  .pied-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .points {
+    gap: 32px;
+  }
+
+  .offre summary,
+  .offre-lien {
+    grid-template-columns: 32px 1fr 20px;
+  }
+
+  .offre-corps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-left: 0;
+  }
+
+  .quai {
+    gap: 14px;
+    padding-inline: 22px;
+  }
+}

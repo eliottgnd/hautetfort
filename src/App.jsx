@@ -1,59 +1,50 @@
-import { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Header from './components/Header';
-import About from './components/About';
-import CurrentEvent from './components/CurrentEvent';
-import Offers from './components/Offers';
-import Quote from './components/Quote';
-import Founders from './components/Founders';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import Home from './pages/Home';
+import Accompagnement from './pages/Accompagnement';
+import Quai from './components/Quai';
 import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
-import ScrollProgress from './components/ScrollProgress';
-import Gallery from './components/Gallery';
-import Popup from './components/Popup';
-import './styles/App.css';
 
-// Composant réutilisable pour les titres de section
-export const SectionTitle = ({ children }) => (
-  <h2 className="section-title">{children}</h2>
-);
-
-function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
+// À chaque changement de page : on remonte en haut, ou on descend jusqu'à
+// l'ancre demandée (#offres, #contact…), puis on fait apparaître les blocs.
+function usePageChange() {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    // Simuler un temps de chargement
-    setTimeout(() => {
-      setIsLoaded(true);
-    }, 500);
-  }, []);
+    const cible = hash && document.getElementById(hash.slice(1));
+    if (cible) cible.scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
-  return (
-    <div className={`app ${isLoaded ? 'loaded' : ''}`}>
-      <div id="top" style={{ position: 'absolute', top: 0, left: 0, opacity: 0 }} />
-      <ScrollToTop />
-      <ScrollProgress />
-      <Navbar />
-      <div className="main-content">
-        <Routes>
-          <Route path="/" element={
-            <>
-              <Header />
-              <Quote />
-              <About />
-              <CurrentEvent />
-              <Offers />
-              <Founders />
-              <Gallery />
-            </>
-          } />
-        </Routes>
-      </div>
-      <Footer />
-      <Popup />
-    </div>
-  );
+  useEffect(() => {
+    const blocs = document.querySelectorAll('.reveal:not([data-shown])');
+    const observer = new IntersectionObserver(
+      (entrees) =>
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.dataset.shown = 'true';
+            observer.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -10% 0px' }
+    );
+    blocs.forEach((b) => observer.observe(b));
+    return () => observer.disconnect();
+  }, [pathname]);
 }
 
-export default App;
+export default function App() {
+  usePageChange();
+
+  return (
+    <>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/accompagnement-individuel" element={<Accompagnement />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+      <Footer />
+      <Quai />
+    </>
+  );
+}
