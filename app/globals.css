@@ -598,8 +598,9 @@ ol {
   padding-bottom: 0.08em;
 }
 
-.masque > [data-monte],
-.masque[data-monte] {
+/* Le texte qui monte remplit son masque. Les liens d'action, eux, gardent
+   leur mise en ligne (flex + espacement) : ne pas les passer en bloc. */
+.masque > span[data-monte] {
   display: block;
 }
 
