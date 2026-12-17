@@ -208,7 +208,7 @@ export default function Animations() {
       });
 
       gsap.fromTo(
-        ".pied-haut, .pied-colonnes > div, .pied-bas",
+        ".pied-haut > *, .pied-bas",
         { autoAlpha: 0, y: 30 },
         {
           autoAlpha: 1,

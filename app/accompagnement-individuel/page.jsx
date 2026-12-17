@@ -28,7 +28,7 @@ export default function Accompagnement() {
 
       <header className="hero">
         <p className="label masque"><span data-monte>Accompagnement individuel</span></p>
-        <h1 className="titre-hero masque"><span data-monte>Une heure, rien que pour <em>votre voix.</em></span></h1>
+        <h1 className="titre-hero masque"><span data-monte>Une heure, rien que pour votre voix.</span></h1>
         <p className="chapeau masque"><span data-monte>
           Des séances individuelles avec Kévin pour progresser à l'oral à votre
           rythme, dans un cadre où vous vous sentez en sécurité, même si vous

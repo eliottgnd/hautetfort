@@ -1,27 +1,23 @@
-/* Haut et Fort — la mise en page reprend Ashenstar (papier crème, police
-   système, deux graisses, beaucoup de vide) ; les couleurs viennent du
-   logo : son rouge, son bleu, son jaune.
+/* Haut et Fort — repris du système de design d'Ashenstar : papier crème,
+   encre presque noire, gris chauds, police système, deux graisses,
+   beaucoup de vide.
 
-   Chacune a un seul rôle :
-   - l'encre (un bleu nuit tiré du bleu du logo) pour les titres ;
-   - un gris bleuté pour le texte courant ;
-   - le bleu pour les repères : titres de section, survols, pied de page ;
-   - le rouge pour ce sur quoi on clique et le mot qu'on retient ;
-   - le jaune, qui ne tient pas sur le crème, seulement sur le bleu. */
+   Le logo apporte la seule couleur du site, et avec parcimonie : son rouge
+   pour ce sur quoi on clique et pour le point qui précède chaque titre de
+   section ; son jaune pour la sélection de texte. Tout le reste est en
+   encre et en gris. */
 
 :root {
-  --encre: #0f1a33;
-  --gris: #5b6478;
-  --gris-clair: #6b7385;
-  --filet: #e2dfd8;
+  --encre: #141414;
+  --gris: #5f5f64;
+  --gris-clair: #7a7a80;
+  --filet: #e4e0d9;
   --papier: #f7f5f2;
-  --fond-ui: #edeae4;
+  --carte: #edeae4;
 
-  --rouge: #ff3131;        /* le rouge du logo : 3,4:1, réservé au grand */
-  --rouge-texte: #d61f1f;  /* 4,7:1 sur le crème, pour le texte courant */
-  --bleu: #004aad;         /* 7,5:1 sur le crème */
-  --bleu-nuit: #003680;
-  --jaune: #fee265;        /* 6,3:1 sur le bleu */
+  --rouge: #ff3131;        /* le rouge du logo : décoratif seulement */
+  --rouge-texte: #cc2a22;  /* 4,9:1 sur le crème, pour les liens */
+  --jaune: #fee265;
 
   --police: -apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont,
     "Helvetica Neue", Arial, sans-serif;
@@ -76,7 +72,7 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--bleu);
+  outline: 2px solid var(--rouge-texte);
   outline-offset: 4px;
 }
 
@@ -104,12 +100,28 @@ ol {
 
 /* --- Typographie --- */
 .label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--bleu);
+  color: var(--gris);
   margin-bottom: 20px;
+}
+
+.label::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rouge);
+}
+
+.hero .label {
+  justify-content: center;
 }
 
 .titre-hero {
@@ -117,12 +129,6 @@ ol {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
-}
-
-.titre-hero em,
-.titre-section em {
-  font-style: normal;
-  color: var(--rouge);
 }
 
 .titre-section {
@@ -182,7 +188,7 @@ ol {
 }
 
 .action:hover {
-  color: var(--bleu);
+  color: var(--encre);
 }
 
 /* --- Ouverture --- */
@@ -339,7 +345,7 @@ ol {
 
 .offre summary:hover,
 .offre-lien:hover {
-  color: var(--bleu);
+  color: var(--encre);
 }
 
 .plus {
@@ -500,7 +506,9 @@ ol {
   color: var(--gris-clair);
 }
 
-/* --- Pied de page : une grande carte bleue, aux couleurs du logo --- */
+/* --- Pied de page : une carte claire, un peu plus foncée que la page.
+   Le logo s'y pose tel quel, sans tuile. Les moyens de contact sont de
+   grandes lignes qu'on clique, comme un sommaire. --- */
 .pied {
   padding: 0 12px 12px;
   scroll-margin-top: 0;
@@ -508,141 +516,142 @@ ol {
 
 .pied-carte {
   display: grid;
-  gap: clamp(56px, 8vw, 96px);
-  padding: clamp(48px, 7vw, 96px) var(--pad-x) 110px;
+  gap: clamp(64px, 9vw, 112px);
+  padding: clamp(56px, 8vw, 104px) var(--pad-x) 112px;
   border-radius: 32px;
-  background: var(--bleu);
-  color: var(--papier);
+  background: var(--carte);
 }
 
 .pied-haut,
-.pied-colonnes,
 .pied-bas {
   width: 100%;
   max-width: var(--page);
   margin-inline: auto;
 }
 
+.pied-haut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 48px 80px;
+  align-items: start;
+}
+
 .pied-accroche {
-  font-size: clamp(36px, 6vw, 72px);
+  font-size: clamp(34px, 4.4vw, 56px);
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
-.pied-accroche em {
-  font-style: normal;
-  color: var(--jaune);
+/* La deuxième ligne en gris : le titre se lit en deux temps. */
+.pied-accroche span {
+  display: block;
+  color: var(--gris-clair);
 }
 
-.pied-boutons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 36px;
+.pied-intro {
+  max-width: 340px;
+  margin-top: 24px;
+  color: var(--gris);
 }
 
-.pastille {
-  display: inline-flex;
-  align-items: center;
-  height: 48px;
-  padding-inline: 22px;
-  border-radius: 999px;
-  font-size: 15px;
+.pied-liens {
+  border-top: 1px solid var(--filet);
+}
+
+.pied-lien {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--filet);
+  transition: color 0.3s var(--ease);
+}
+
+.pied-lien-type {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.pied-lien-valeur {
+  font-size: clamp(19px, 2vw, 24px);
   font-weight: 500;
-  color: var(--papier);
-  box-shadow: inset 0 0 0 1px rgba(247, 245, 242, 0.35);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.pied-lien-fleche {
+  color: var(--gris-clair);
   transition:
-    background-color 0.3s var(--ease),
-    color 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
+    transform 0.35s var(--ease),
+    color 0.3s var(--ease);
 }
 
-.pastille:hover {
-  box-shadow: inset 0 0 0 1px var(--papier);
+.pied-lien:hover {
+  color: var(--rouge-texte);
 }
 
-.pastille--pleine {
-  background: var(--jaune);
-  color: var(--encre);
-  box-shadow: none;
-}
-
-.pastille--pleine:hover {
-  background: var(--papier);
-  box-shadow: none;
-}
-
-.pied-colonnes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  padding-top: 40px;
-  border-top: 1px solid rgba(247, 245, 242, 0.2);
-}
-
-.pied-label {
-  margin-bottom: 16px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--jaune);
-}
-
-.pied-liste {
-  display: grid;
-  gap: 8px;
-  color: rgba(247, 245, 242, 0.75);
-}
-
-.pied-liste a {
-  color: var(--papier);
-  transition: color 0.25s ease;
-}
-
-.pied-liste a:hover {
-  color: var(--jaune);
+.pied-lien:hover .pied-lien-fleche {
+  color: var(--rouge-texte);
+  transform: translate(3px, -3px);
 }
 
 .pied-bas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 32px;
+  gap: 20px 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--filet);
   font-size: 13px;
-  color: rgba(247, 245, 242, 0.7);
+  color: var(--gris);
 }
 
-/* Le logo garde ses couleurs : posé sur une tuile crème, pas sur le bleu. */
 .pied-logo {
   display: block;
-  padding: 10px;
-  border-radius: 18px;
-  background: var(--papier);
+  margin-right: auto;
   transition: transform 0.4s var(--ease);
 }
 
 .pied-logo:hover {
-  transform: rotate(-4deg) scale(1.04);
+  transform: rotate(-6deg);
 }
 
 .pied-logo img {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
 }
 
-.pied-credit {
-  margin-left: auto;
+.pied-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--encre);
 }
 
-.pied-credit a {
-  color: var(--papier);
+.pied-nav a,
+.pied-legal a {
   transition: color 0.25s ease;
 }
 
-.pied-credit a:hover {
-  color: var(--jaune);
+.pied-nav a:hover,
+.pied-legal a:hover {
+  color: var(--rouge-texte);
+}
+
+.pied-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: 100%;
+}
+
+.pied-legal a {
+  color: var(--encre);
 }
 
 /* --- Le quai : la barre noire qui flotte en bas --- */
@@ -689,8 +698,8 @@ ol {
   display: none;
   align-items: center;
   justify-content: center;
-  background: var(--bleu);
-  color: var(--jaune);
+  background: var(--encre);
+  color: var(--papier);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -711,6 +720,11 @@ ol {
    leur mise en ligne (flex + espacement) : ne pas les passer en bloc. */
 .masque > span[data-monte] {
   display: block;
+}
+
+/* Un libellé masqué garde sa mise en ligne, et donc son point rouge. */
+.label.masque {
+  display: flex;
 }
 
 .js [data-monte],
@@ -739,7 +753,7 @@ ol {
   .points,
   .fondateurs,
   .evenement,
-  .pied-colonnes {
+  .pied-haut {
     grid-template-columns: 1fr;
   }
 
@@ -751,8 +765,17 @@ ol {
     border-radius: 24px;
   }
 
-  .pied-credit {
-    margin-left: 0;
+  .pied-lien {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+  }
+
+  .pied-lien-type {
+    grid-column: 1 / -1;
+  }
+
+  .pied-logo {
+    flex-basis: 100%;
   }
 
   .points {
