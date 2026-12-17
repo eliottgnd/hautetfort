@@ -1,0 +1,877 @@
+/* Haut et Fort — repris du système de design d'Ashenstar : papier crème,
+   encre presque noire, gris chauds, police système, deux graisses,
+   beaucoup de vide.
+
+   Le logo apporte la seule couleur du site, et avec parcimonie : son rouge
+   pour ce sur quoi on clique et pour le point qui précède chaque titre de
+   section ; son jaune pour la sélection de texte. Tout le reste est en
+   encre et en gris. */
+
+:root {
+  --encre: #141414;
+  --gris: #5f5f64;
+  --gris-clair: #7a7a80;
+  --filet: #e4e0d9;
+  --papier: #f7f5f2;
+  --carte: #edeae4;
+
+  --rouge: #ff3131;        /* le rouge du logo : décoratif seulement */
+  --rouge-texte: #cc2a22;  /* 4,9:1 sur le crème, pour les liens */
+  --jaune: #fee265;
+
+  --police: -apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --pad-x: max(24px, 8vw);
+  --mesure: 720px;
+  --page: 1120px;
+  --rayon: 28px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--jaune);
+  color: var(--encre);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rouge-texte);
+  outline-offset: 4px;
+}
+
+/* --- Gabarit --- */
+.page {
+  max-width: calc(var(--page) + 2 * var(--pad-x));
+  margin-inline: auto;
+  /* La barre de navigation est fixe : la page commence sous elle. */
+  padding: 72px var(--pad-x) 0;
+}
+
+.section {
+  padding-block: clamp(64px, 10vw, 120px);
+  scroll-margin-top: 24px;
+}
+
+.section--large {
+  padding-bottom: clamp(96px, 14vw, 160px);
+}
+
+/* --- Typographie --- */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-bottom: 20px;
+}
+
+.label::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rouge);
+}
+
+.hero .label {
+  justify-content: center;
+}
+
+.titre-hero {
+  font-size: clamp(44px, 8vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.titre-section {
+  max-width: var(--mesure);
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.titre-ligne {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.chapeau {
+  max-width: 560px;
+  margin-top: 28px;
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--gris);
+}
+
+.texte {
+  color: var(--gris);
+}
+
+.texte--mesure {
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+.numero {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gris-clair);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Le mot d'action : pas de bouton, le rouge du logo suffit. --- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 36px;
+}
+
+.action {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--rouge-texte);
+  transition: color 0.25s ease;
+}
+
+.action:hover {
+  color: var(--encre);
+}
+
+/* --- Ouverture --- */
+.hero {
+  padding-block: clamp(72px, 12vw, 140px) clamp(48px, 7vw, 80px);
+  text-align: center;
+}
+
+.hero .chapeau {
+  margin-inline: auto;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.photo-large {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  /* Safari : sans ça, l'image floutée déborde des coins arrondis. */
+  isolation: isolate;
+}
+
+.photo-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform, filter;
+}
+
+/* --- Citation --- */
+.citation {
+  padding-top: clamp(80px, 12vw, 140px);
+  text-align: center;
+}
+
+.citation blockquote {
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.citation figcaption {
+  margin-top: 16px;
+  color: var(--gris);
+}
+
+/* --- Listes numérotées (à propos, déroulé d'une séance) --- */
+.points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+  margin-top: 56px;
+}
+
+.points li {
+  display: grid;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--filet);
+}
+
+.liste {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin-top: 32px;
+}
+
+.liste li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.liste li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rouge);
+}
+
+/* --- En ce moment --- */
+.evenement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+/* Un cadre arrondi qui rogne sa photo : c'est l'image, dedans, qui bouge. */
+.cadre {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  isolation: isolate;
+}
+
+.cadre img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cadre--affiche {
+  aspect-ratio: 4 / 5;
+}
+
+.infos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 32px;
+  margin-top: 28px;
+}
+
+.infos dt {
+  font-weight: 500;
+}
+
+.infos dd {
+  color: var(--gris);
+}
+
+/* --- Offres : une liste qu'on déplie --- */
+.offres {
+  margin-top: 48px;
+  border-bottom: 1px solid var(--filet);
+}
+
+.offre {
+  border-top: 1px solid var(--filet);
+}
+
+.offre summary,
+.offre-lien {
+  display: grid;
+  grid-template-columns: 40px 1fr 24px;
+  align-items: center;
+  gap: 16px;
+  padding-block: 24px;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s ease;
+}
+
+.offre summary::-webkit-details-marker {
+  display: none;
+}
+
+.offre summary:hover,
+.offre-lien:hover {
+  color: var(--encre);
+}
+
+.plus {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  justify-self: end;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.offre[open] .plus::after {
+  transform: rotate(0deg);
+}
+
+.fleche {
+  justify-self: end;
+  color: var(--rouge-texte);
+}
+
+.offre-corps {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 40px;
+  padding: 0 0 40px 56px;
+}
+
+.offre-corps img {
+  width: 100%;
+  align-self: start;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.details {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+/* --- Fondateurs --- */
+.fondateurs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+}
+
+.fondateurs article {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.fondateurs .cadre {
+  margin-bottom: 12px;
+}
+
+/* --- Galerie : une bande qu'on fait défiler --- */
+.galerie {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* La bande déborde jusqu'aux bords de l'écran, mais commence alignée
+     sur le texte. */
+  --bord: max(var(--pad-x), calc(50vw - var(--page) / 2));
+  margin-inline: calc(50% - 50vw);
+  padding-inline: var(--bord);
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.galerie::-webkit-scrollbar {
+  display: none;
+}
+
+.galerie[data-saisie] {
+  cursor: grabbing;
+}
+
+.galerie-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.galerie-tete .label {
+  margin-bottom: 0;
+}
+
+.galerie-fleches {
+  display: flex;
+  gap: 8px;
+}
+
+.galerie-fleches .action {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 20px;
+  line-height: 1;
+  font-family: inherit;
+}
+
+.galerie img {
+  flex: none;
+  height: clamp(240px, 36vw, 420px);
+  width: auto;
+  border-radius: 20px;
+  scroll-snap-align: start;
+  scroll-margin-left: var(--bord);
+}
+
+/* --- Témoignage --- */
+.temoignage {
+  max-width: var(--mesure);
+}
+
+.temoignage blockquote {
+  display: grid;
+  gap: 16px;
+  color: var(--gris);
+}
+
+.temoignage-accroche {
+  font-size: clamp(24px, 3.4vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--encre);
+  margin-bottom: 8px;
+}
+
+.temoignage figcaption {
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gris-clair);
+}
+
+/* --- Pied de page : une carte claire, un peu plus foncée que la page.
+   Le logo s'y pose tel quel, sans tuile. Les moyens de contact sont de
+   grandes lignes qu'on clique, comme un sommaire. --- */
+.pied {
+  padding: 0 12px 12px;
+  scroll-margin-top: 0;
+}
+
+.pied-carte {
+  display: grid;
+  gap: clamp(64px, 9vw, 112px);
+  padding: clamp(56px, 8vw, 104px) var(--pad-x) clamp(32px, 5vw, 56px);
+  border-radius: 32px;
+  background: var(--carte);
+}
+
+.pied-haut,
+.pied-bas {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+.pied-haut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 48px 80px;
+  align-items: start;
+}
+
+.pied-accroche {
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+/* La deuxième ligne en gris : le titre se lit en deux temps. */
+.pied-accroche span {
+  display: block;
+  color: var(--gris-clair);
+}
+
+.pied-intro {
+  max-width: 340px;
+  margin-top: 24px;
+  color: var(--gris);
+}
+
+.pied-liens {
+  border-top: 1px solid var(--filet);
+}
+
+.pied-lien {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--filet);
+  transition: color 0.3s var(--ease);
+}
+
+.pied-lien-type {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.pied-lien-valeur {
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.pied-lien-fleche {
+  color: var(--gris-clair);
+  transition:
+    transform 0.35s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.pied-lien:hover {
+  color: var(--rouge-texte);
+}
+
+.pied-lien:hover .pied-lien-fleche {
+  color: var(--rouge-texte);
+  transform: translate(3px, -3px);
+}
+
+.pied-bas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--filet);
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.pied-logo {
+  display: block;
+  margin-right: auto;
+  transition: transform 0.4s var(--ease);
+}
+
+.pied-logo:hover {
+  transform: rotate(-6deg);
+}
+
+.pied-logo img {
+  width: 64px;
+  height: 64px;
+}
+
+.pied-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--encre);
+}
+
+.pied-nav a,
+.pied-legal a {
+  transition: color 0.25s ease;
+}
+
+.pied-nav a:hover,
+.pied-legal a:hover {
+  color: var(--rouge-texte);
+}
+
+.pied-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: 100%;
+}
+
+.pied-legal a {
+  color: var(--encre);
+}
+
+/* --- La barre de navigation --- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: calc(env(safe-area-inset-top) + 12px) max(12px, calc(var(--pad-x) - 14px)) 0;
+  transition: transform 0.5s var(--ease);
+  pointer-events: none;
+}
+
+.nav[data-cache] {
+  transform: translateY(calc(-100% - 8px));
+}
+
+.nav-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: calc(var(--page) + 28px);
+  height: 60px;
+  margin-inline: auto;
+  padding: 0 8px 0 14px;
+  border-radius: 999px;
+  pointer-events: auto;
+  transition:
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    backdrop-filter 0.4s var(--ease);
+}
+
+.nav[data-defile] .nav-barre {
+  background: rgba(247, 245, 242, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow:
+    0 0 0 1px rgba(20, 20, 20, 0.06),
+    0 12px 32px -16px rgba(20, 20, 20, 0.25);
+}
+
+.nav-logo {
+  display: block;
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+
+.nav-logo:hover {
+  transform: rotate(-6deg);
+}
+
+.nav-logo img {
+  width: 44px;
+  height: 44px;
+}
+
+.nav-liens {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-lien {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--encre);
+  transition: background-color 0.25s ease;
+}
+
+.nav-lien:hover {
+  background: rgba(20, 20, 20, 0.06);
+}
+
+/* La page où l'on est : un point rouge, comme devant les titres. */
+.nav-lien[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--rouge);
+}
+
+.nav-contact {
+  margin-left: 6px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: var(--papier);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.25s ease;
+}
+
+.nav-contact:hover {
+  background: var(--rouge-texte);
+}
+
+/* --- Le rideau des changements de page --- */
+.rideau {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--encre);
+  color: var(--papier);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* --- Animations (pilotées par GSAP, voir components/Animations.jsx).
+   L'état de départ est posé ici pour qu'aucun bloc n'apparaisse une
+   fraction de seconde avant que GSAP ne prenne la main. Sans JavaScript
+   ou avec « réduire les animations », tout est visible d'emblée. --- */
+.masque {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+/* Le texte qui monte remplit son masque. Les liens d'action, eux, gardent
+   leur mise en ligne (flex + espacement) : ne pas les passer en bloc. */
+.masque > span[data-monte] {
+  display: block;
+}
+
+/* Un libellé masqué garde sa mise en ligne, et donc son point rouge. */
+.label.masque {
+  display: flex;
+}
+
+.js [data-monte],
+.js [data-entre] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-monte],
+  .js [data-entre] {
+    visibility: visible;
+  }
+}
+
+/* --- Mobile --- */
+@media (max-width: 767px) {
+  .page {
+    padding-top: 56px;
+  }
+
+  .photo-large {
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+  }
+
+  .points,
+  .fondateurs,
+  .evenement,
+  .pied-haut {
+    grid-template-columns: 1fr;
+  }
+
+  .pied {
+    padding: 0 8px 8px;
+  }
+
+  .pied-carte {
+    border-radius: 24px;
+  }
+
+  .pied-lien {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+  }
+
+  .pied-lien-type {
+    grid-column: 1 / -1;
+  }
+
+  .pied-logo {
+    flex-basis: 100%;
+  }
+
+  .points {
+    gap: 32px;
+  }
+
+  .offre summary,
+  .offre-lien {
+    grid-template-columns: 32px 1fr 20px;
+  }
+
+  .offre-corps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-left: 0;
+  }
+
+  .nav-barre {
+    height: 56px;
+    padding-left: 10px;
+    gap: 8px;
+  }
+
+  .nav-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-lien {
+    padding: 10px;
+  }
+
+  .nav-contact {
+    margin-left: 2px;
+    padding: 10px 14px;
+  }
+}
