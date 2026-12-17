@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
-import Marque from '../components/Marque';
+import Link from 'next/link';
+import Ancre from '@/app/components/Ancre';
+import Marque from '@/app/components/Marque';
 
 const points = [
   {
@@ -113,29 +114,31 @@ export default function Home() {
       <Marque />
 
       {/* Ouverture */}
-      <header className="hero reveal">
-        <p className="label">Éloquence &amp; théâtre · Pays Basque</p>
-        <h1 className="titre-hero">Trouvez votre voix.</h1>
-        <p className="chapeau">
+      <header className="hero">
+        <p className="label masque"><span data-monte>Éloquence &amp; théâtre · Pays Basque</span></p>
+        <h1 className="titre-hero masque"><span data-monte>Trouvez votre voix.</span></h1>
+        <p className="chapeau masque"><span data-monte>
           L'association Haut et Fort donne les clés de la prise de parole en
           public, à tous les âges.
-        </p>
-        <p className="actions">
-          <Link to="/#offres" className="action">Nos ateliers</Link>
-          <Link to="/accompagnement-individuel" className="action">Accompagnement individuel</Link>
-        </p>
+        </span></p>
+        <div className="masque"><p className="actions" data-monte>
+          <Ancre href="/#offres" className="action">Nos ateliers</Ancre>
+          <Link href="/accompagnement-individuel" className="action">Accompagnement individuel</Link>
+        </p></div>
       </header>
 
-      <img className="photo-large reveal" src="/assets/images/mission.jpg" alt="Un atelier Haut et Fort" />
+      <div className="photo-large" data-net>
+        <img src="/assets/images/mission.jpg" alt="Un atelier Haut et Fort" />
+      </div>
 
       {/* Citation */}
-      <figure className="citation reveal">
+      <figure className="citation" data-entre>
         <blockquote>« On naît poète, on devient orateur. »</blockquote>
         <figcaption>Cicéron</figcaption>
       </figure>
 
       {/* À propos */}
-      <section id="apropos" className="section reveal">
+      <section id="apropos" className="section" data-entre>
         <p className="label">À propos</p>
         <h2 className="titre-section">
           Que chacun puisse déployer ses compétences pour exprimer qui il est.
@@ -152,7 +155,7 @@ export default function Home() {
       </section>
 
       {/* En ce moment */}
-      <section className="section reveal">
+      <section className="section" data-entre>
         <p className="label">En ce moment</p>
         <div className="evenement">
           <img src="/assets/images/en-ce-moment.jpeg" alt="Atelier d'éloquence" />
@@ -171,7 +174,7 @@ export default function Home() {
       </section>
 
       {/* Offres */}
-      <section id="offres" className="section reveal">
+      <section id="offres" className="section" data-entre>
         <p className="label">Nos offres</p>
         <h2 className="titre-section">En groupe, en entreprise, ou seul à seul.</h2>
         <div className="offres">
@@ -193,7 +196,7 @@ export default function Home() {
               </div>
             </details>
           ))}
-          <Link to="/accompagnement-individuel" className="offre offre-lien">
+          <Link href="/accompagnement-individuel" className="offre offre-lien">
             <span className="numero">{String(offres.length + 1).padStart(2, '0')}</span>
             <span className="titre-ligne">Accompagnement individuel</span>
             <span className="fleche" aria-hidden="true">→</span>
@@ -202,7 +205,7 @@ export default function Home() {
       </section>
 
       {/* Fondateurs */}
-      <section id="fondateurs" className="section reveal">
+      <section id="fondateurs" className="section" data-entre>
         <p className="label">Les fondateurs</p>
         <div className="fondateurs">
           {fondateurs.map((f) => (
@@ -219,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* Galerie */}
-      <section id="galerie" className="section section--large reveal">
+      <section id="galerie" className="section section--large" data-entre>
         <p className="label">Galerie</p>
         <div className="galerie">
           {galerie.map((src, i) => (

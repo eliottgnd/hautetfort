@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import Ancre from './Ancre';
 
 export default function Footer() {
   return (
@@ -25,10 +26,10 @@ export default function Footer() {
         <div>
           <p className="label label--clair">Le site</p>
           <ul className="pied-liste">
-            <li><Link to="/#apropos">À propos</Link></li>
-            <li><Link to="/#offres">Nos ateliers</Link></li>
-            <li><Link to="/accompagnement-individuel">Accompagnement individuel</Link></li>
-            <li><Link to="/#fondateurs">Fondateurs</Link></li>
+            <li><Ancre href="/#apropos">À propos</Ancre></li>
+            <li><Ancre href="/#offres">Nos ateliers</Ancre></li>
+            <li><Link href="/accompagnement-individuel">Accompagnement individuel</Link></li>
+            <li><Ancre href="/#fondateurs">Fondateurs</Ancre></li>
             <li>
               <a href="https://www.facebook.com/profile.php?id=61551003727237" target="_blank" rel="noopener noreferrer">
                 Facebook
@@ -41,8 +42,9 @@ export default function Footer() {
       <div className="pied-bas">
         <p>© {new Date().getFullYear()} Haut et Fort · Association loi 1901</p>
         <p>
-          Site fait par{' '}
-          <a href="https://www.moch4.com" target="_blank" rel="noopener noreferrer">l'agence Mocha</a>
+          Site conçu par{' '}
+          <a href="https://ashenstar.fr" target="_blank" rel="noopener noreferrer">ashenstar.fr</a>
+          , codé avec Next.js
         </p>
       </div>
     </footer>

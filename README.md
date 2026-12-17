@@ -1,40 +1,29 @@
-# React + Vite
+# Haut et Fort
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site de l'association Haut et Fort, éloquence et théâtre au Pays Basque.
+Conçu par [ashenstar.fr](https://ashenstar.fr), codé avec Next.js.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-# Haute et Fort
-
-Site web de l'association Haute et Fort, dédié à l'éloquence et à l'art oratoire au Pays Basque.
-
-## Déploiement sur Vercel
-
-Ce projet est configuré pour être déployé facilement sur Vercel. Pour déployer :
-
-1. Assurez-vous que le dossier principal (`hautetfort-clean`) contient tous les fichiers nécessaires au projet.
-2. Vercel utilisera automatiquement le fichier `vercel.json` pour configurer le déploiement.
-3. Lors du déploiement, sélectionnez le dossier `hautetfort-clean` comme dossier racine du projet.
-
-Le processus de build (`npm run build`) générera un dossier `dist` qui sera servi par Vercel.
-
-## Structure du projet
-
-Le projet est organisé comme suit :
-- `/src` : Code source React
-- `/public` : Assets statiques
-- `/dist` : Code compilé (généré lors du build)
-
-## Installation
+## Développer
 
 ```bash
 npm install
 npm run dev
 ```
+
+## Structure
+
+- `app/page.jsx` : l'accueil
+- `app/accompagnement-individuel/page.jsx` : la page accompagnement individuel
+- `app/components/` : logo, barre de navigation (quai), pied de page, animations
+- `app/globals.css` : toute la mise en forme
+- `public/assets/images/` : les photos
+
+Les animations (défilement lissé Lenis, apparitions GSAP) sont toutes dans
+`app/components/Animations.jsx`. Dans les pages, on les déclenche avec trois
+attributs : `data-monte` (le titre monte de derrière son masque),
+`data-entre` (le bloc apparaît en montant) et `data-net` (la photo passe du
+flou au net).
+
+## Déploiement
+
+Vercel, preset Next.js (`vercel.json`).

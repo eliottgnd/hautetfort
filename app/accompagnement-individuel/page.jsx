@@ -1,5 +1,12 @@
-import { Link } from 'react-router-dom';
-import Marque from '../components/Marque';
+import Link from 'next/link';
+import Ancre from '@/app/components/Ancre';
+import Marque from '@/app/components/Marque';
+
+export const metadata = {
+  title: 'Accompagnement individuel',
+  description:
+    "Séances individuelles d'éloquence avec Kévin, à Biarritz : une heure pour progresser à l'oral à votre rythme, même si vous partez de loin.",
+};
 
 const temps = [
   { titre: 'Écoute', texte: "On part de là où vous en êtes : vos besoins, vos blocages, vos objectifs." },
@@ -19,22 +26,24 @@ export default function Accompagnement() {
     <main className="page">
       <Marque />
 
-      <header className="hero reveal">
-        <p className="label">Accompagnement individuel</p>
-        <h1 className="titre-hero">Une heure, rien que pour votre voix.</h1>
-        <p className="chapeau">
+      <header className="hero">
+        <p className="label masque"><span data-monte>Accompagnement individuel</span></p>
+        <h1 className="titre-hero masque"><span data-monte>Une heure, rien que pour votre voix.</span></h1>
+        <p className="chapeau masque"><span data-monte>
           Des séances individuelles avec Kévin pour progresser à l'oral à votre
           rythme, dans un cadre où vous vous sentez en sécurité, même si vous
           partez de loin.
-        </p>
-        <p className="actions">
+        </span></p>
+        <div className="masque"><p className="actions" data-monte>
           <a href="#contact" className="action">Réserver une séance</a>
-        </p>
+        </p></div>
       </header>
 
-      <img className="photo-large reveal" src="/assets/images/kevin.jpeg" alt="Kévin, fondateur de Haut et Fort" />
+      <div className="photo-large" data-net>
+        <img src="/assets/images/kevin.jpeg" alt="Kévin, fondateur de Haut et Fort" />
+      </div>
 
-      <section className="section reveal">
+      <section className="section" data-entre>
         <p className="label">Pour qui</p>
         <h2 className="titre-section">Pour celles et ceux qui n'osent pas encore.</h2>
         <ul className="liste">
@@ -42,7 +51,7 @@ export default function Accompagnement() {
         </ul>
       </section>
 
-      <section className="section reveal">
+      <section className="section" data-entre>
         <p className="label">Une séance</p>
         <h2 className="titre-section">Une heure en quatre temps, bien équilibrés.</h2>
         <ol className="points">
@@ -56,7 +65,7 @@ export default function Accompagnement() {
         </ol>
       </section>
 
-      <section className="section reveal">
+      <section className="section" data-entre>
         <p className="label">Ils en parlent</p>
         <figure className="temoignage">
           <blockquote>
@@ -98,7 +107,7 @@ export default function Accompagnement() {
         </figure>
       </section>
 
-      <section className="section reveal">
+      <section className="section" data-entre>
         <p className="label">Le combo</p>
         <h2 className="titre-section">Seul pour avancer, en groupe pour s'élancer.</h2>
         <p className="texte texte--mesure">
@@ -107,11 +116,11 @@ export default function Accompagnement() {
           de l'expérience collective.
         </p>
         <p className="actions">
-          <Link to="/#offres" className="action">Voir les ateliers</Link>
+          <Ancre href="/#offres" className="action">Voir les ateliers</Ancre>
         </p>
       </section>
 
-      <section className="section section--large reveal">
+      <section className="section section--large" data-entre>
         <p className="label">En pratique</p>
         <dl className="infos">
           <dt>Format</dt>

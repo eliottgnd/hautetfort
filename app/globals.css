@@ -33,7 +33,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 
@@ -181,10 +180,18 @@ ol {
 }
 
 .photo-large {
-  width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: var(--rayon);
+  /* Safari : sans ça, l'image floutée déborde des coins arrondis. */
+  isolation: isolate;
+}
+
+.photo-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform, filter;
 }
 
 /* --- Citation --- */
@@ -521,28 +528,30 @@ ol {
   background: rgba(255, 255, 255, 0.24);
 }
 
-/* --- Apparition : un seul type sur tout le site. --- */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
+/* --- Animations (pilotées par GSAP, voir components/Animations.jsx).
+   L'état de départ est posé ici pour qu'aucun bloc n'apparaisse une
+   fraction de seconde avant que GSAP ne prenne la main. Sans JavaScript
+   ou avec « réduire les animations », tout est visible d'emblée. --- */
+.masque {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
 }
 
-.js .reveal[data-shown="true"] {
-  opacity: 1;
-  transform: none;
+.masque > [data-monte],
+.masque[data-monte] {
+  display: block;
+}
+
+.js [data-monte],
+.js [data-entre] {
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .js [data-monte],
+  .js [data-entre] {
+    visibility: visible;
   }
 }
 
