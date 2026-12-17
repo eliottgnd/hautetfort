@@ -404,9 +404,44 @@ ol {
      sur le texte. */
   --bord: max(var(--pad-x), calc(50vw - var(--page) / 2));
   margin-inline: calc(50% - 50vw);
-  padding: 0 var(--bord) 16px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--filet) transparent;
+  padding-inline: var(--bord);
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.galerie::-webkit-scrollbar {
+  display: none;
+}
+
+.galerie[data-saisie] {
+  cursor: grabbing;
+}
+
+.galerie-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.galerie-tete .label {
+  margin-bottom: 0;
+}
+
+.galerie-fleches {
+  display: flex;
+  gap: 8px;
+}
+
+.galerie-fleches .action {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 20px;
+  line-height: 1;
+  font-family: inherit;
 }
 
 .galerie img {

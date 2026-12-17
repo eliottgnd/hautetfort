@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Ancre from '@/app/components/Ancre';
+import Galerie from '@/app/components/Galerie';
 import Marque from '@/app/components/Marque';
 
 const points = [
@@ -227,12 +228,7 @@ export default function Home() {
 
       {/* Galerie */}
       <section id="galerie" className="section section--large" data-entre>
-        <p className="label">Galerie</p>
-        <div className="galerie">
-          {galerie.map((src, i) => (
-            <img key={src} src={src} alt={`Haut et Fort, photo ${i + 1}`} loading="lazy" />
-          ))}
-        </div>
+        <Galerie photos={galerie} />
       </section>
     </main>
   );
