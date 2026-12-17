@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Ancre from '@/app/components/Ancre';
-import Marque from '@/app/components/Marque';
 
 export const metadata = {
   title: 'Accompagnement individuel',
@@ -24,8 +23,6 @@ const pourQui = [
 export default function Accompagnement() {
   return (
     <main className="page">
-      <Marque />
-
       <header className="hero">
         <p className="label masque"><span data-monte>Accompagnement individuel</span></p>
         <h1 className="titre-hero masque"><span data-monte>Une heure, rien que pour votre voix.</span></h1>

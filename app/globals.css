@@ -80,13 +80,8 @@ ol {
 .page {
   max-width: calc(var(--page) + 2 * var(--pad-x));
   margin-inline: auto;
-  padding: 48px var(--pad-x) 0;
-}
-
-.marque {
-  display: block;
-  width: 64px;
-  margin: 0 auto;
+  /* La barre de navigation est fixe : la page commence sous elle. */
+  padding: 72px var(--pad-x) 0;
 }
 
 .section {
@@ -517,7 +512,7 @@ ol {
 .pied-carte {
   display: grid;
   gap: clamp(64px, 9vw, 112px);
-  padding: clamp(56px, 8vw, 104px) var(--pad-x) 112px;
+  padding: clamp(56px, 8vw, 104px) var(--pad-x) clamp(32px, 5vw, 56px);
   border-radius: 32px;
   background: var(--carte);
 }
@@ -654,40 +649,107 @@ ol {
   color: var(--encre);
 }
 
-/* --- Le quai : la barre noire qui flotte en bas --- */
-.quai {
+/* --- La barre de navigation --- */
+.nav {
   position: fixed;
-  left: 50%;
-  bottom: 22px;
-  translate: -50% 0;
+  inset: 0 0 auto;
   z-index: 50;
+  padding: calc(env(safe-area-inset-top) + 12px) max(12px, calc(var(--pad-x) - 14px)) 0;
+  transition: transform 0.5s var(--ease);
+  pointer-events: none;
+}
+
+.nav[data-cache] {
+  transform: translateY(calc(-100% - 8px));
+}
+
+.nav-barre {
   display: flex;
   align-items: center;
-  gap: 18px;
-  height: 54px;
-  padding-inline: 26px;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: calc(var(--page) + 28px);
+  height: 60px;
+  margin-inline: auto;
+  padding: 0 8px 0 14px;
   border-radius: 999px;
-  background: var(--encre);
-  box-shadow: 0 0 0 1px rgba(247, 245, 242, 0.12), 0 18px 44px -18px rgba(10, 10, 11, 0.55);
-  white-space: nowrap;
+  pointer-events: auto;
+  transition:
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    backdrop-filter 0.4s var(--ease);
 }
 
-.quai-mot {
+.nav[data-defile] .nav-barre {
+  background: rgba(247, 245, 242, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow:
+    0 0 0 1px rgba(20, 20, 20, 0.06),
+    0 12px 32px -16px rgba(20, 20, 20, 0.25);
+}
+
+.nav-logo {
+  display: block;
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+
+.nav-logo:hover {
+  transform: rotate(-6deg);
+}
+
+.nav-logo img {
+  width: 44px;
+  height: 44px;
+}
+
+.nav-liens {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-lien {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
+  color: var(--encre);
+  transition: background-color 0.25s ease;
+}
+
+.nav-lien:hover {
+  background: rgba(20, 20, 20, 0.06);
+}
+
+/* La page où l'on est : un point rouge, comme devant les titres. */
+.nav-lien[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--rouge);
+}
+
+.nav-contact {
+  margin-left: 6px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--encre);
   color: var(--papier);
-  padding: 16px 2px;
-  transition: opacity 0.25s var(--ease);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.25s ease;
 }
 
-.quai-mot:hover {
-  opacity: 0.62;
-}
-
-.quai-separation {
-  width: 1px;
-  height: 15px;
-  background: rgba(255, 255, 255, 0.24);
+.nav-contact:hover {
+  background: var(--rouge-texte);
 }
 
 /* --- Le rideau des changements de page --- */
@@ -742,7 +804,7 @@ ol {
 /* --- Mobile --- */
 @media (max-width: 767px) {
   .page {
-    padding-top: 32px;
+    padding-top: 56px;
   }
 
   .photo-large {
@@ -793,8 +855,23 @@ ol {
     padding-left: 0;
   }
 
-  .quai {
-    gap: 14px;
-    padding-inline: 22px;
+  .nav-barre {
+    height: 56px;
+    padding-left: 10px;
+    gap: 8px;
+  }
+
+  .nav-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-lien {
+    padding: 10px;
+  }
+
+  .nav-contact {
+    margin-left: 2px;
+    padding: 10px 14px;
   }
 }

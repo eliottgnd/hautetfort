@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Ancre from '@/app/components/Ancre';
 import Galerie from '@/app/components/Galerie';
-import Marque from '@/app/components/Marque';
 
 const points = [
   {
@@ -112,8 +111,6 @@ const galerie = [
 export default function Home() {
   return (
     <main className="page">
-      <Marque />
-
       {/* Ouverture */}
       <header className="hero">
         <p className="label masque"><span data-monte>Éloquence &amp; théâtre · Pays Basque</span></p>

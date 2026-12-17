@@ -1,6 +1,6 @@
 import Animations from "./components/Animations";
 import Footer from "./components/Footer";
-import Quai from "./components/Quai";
+import Navbar from "./components/Navbar";
 import "./globals.css";
 
 export const metadata = {
@@ -29,9 +29,9 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Animations />
+        <Navbar />
         {children}
         <Footer />
-        <Quai />
       </body>
     </html>
   );
