@@ -1,18 +1,27 @@
-/* Haut et Fort — repris du système de design d'Ashenstar :
-   papier crème, encre, deux gris, une seule couleur d'accent (la braise)
-   pour ce sur quoi on clique et les titres de section. Police système,
-   deux graisses (400 et 500), beaucoup de vide. */
+/* Haut et Fort — la mise en page reprend Ashenstar (papier crème, police
+   système, deux graisses, beaucoup de vide) ; les couleurs viennent du
+   logo : son rouge, son bleu, son jaune.
+
+   Chacune a un seul rôle :
+   - l'encre (un bleu nuit tiré du bleu du logo) pour les titres ;
+   - un gris bleuté pour le texte courant ;
+   - le bleu pour les repères : titres de section, survols, pied de page ;
+   - le rouge pour ce sur quoi on clique et le mot qu'on retient ;
+   - le jaune, qui ne tient pas sur le crème, seulement sur le bleu. */
 
 :root {
-  --encre: #0a0a0b;
-  --gris: #6e6e73;
-  --gris-clair: #8a8a8e;
-  --filet: #e3e0da;
+  --encre: #0f1a33;
+  --gris: #5b6478;
+  --gris-clair: #6b7385;
+  --filet: #e2dfd8;
   --papier: #f7f5f2;
   --fond-ui: #edeae4;
-  --braise: #f4491c;
-  --braise-texte: #d63a12;
-  --braise-sombre: #a82c0c;
+
+  --rouge: #ff3131;        /* le rouge du logo : 3,4:1, réservé au grand */
+  --rouge-texte: #d61f1f;  /* 4,7:1 sur le crème, pour le texte courant */
+  --bleu: #004aad;         /* 7,5:1 sur le crème */
+  --bleu-nuit: #003680;
+  --jaune: #fee265;        /* 6,3:1 sur le bleu */
 
   --police: -apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont,
     "Helvetica Neue", Arial, sans-serif;
@@ -46,6 +55,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background: var(--jaune);
+  color: var(--encre);
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -62,7 +76,7 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--braise-texte);
+  outline: 2px solid var(--bleu);
   outline-offset: 4px;
 }
 
@@ -94,7 +108,7 @@ ol {
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--braise-texte);
+  color: var(--bleu);
   margin-bottom: 20px;
 }
 
@@ -103,6 +117,12 @@ ol {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
+}
+
+.titre-hero em,
+.titre-section em {
+  font-style: normal;
+  color: var(--rouge);
 }
 
 .titre-section {
@@ -146,7 +166,7 @@ ol {
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Le mot d'action : pas de bouton, la braise suffit. --- */
+/* --- Le mot d'action : pas de bouton, le rouge du logo suffit. --- */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -157,12 +177,12 @@ ol {
 .action {
   font-size: 15px;
   font-weight: 500;
-  color: var(--braise-texte);
+  color: var(--rouge-texte);
   transition: color 0.25s ease;
 }
 
 .action:hover {
-  color: var(--braise-sombre);
+  color: var(--bleu);
 }
 
 /* --- Ouverture --- */
@@ -247,7 +267,7 @@ ol {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--braise);
+  background: var(--rouge);
 }
 
 /* --- En ce moment --- */
@@ -319,7 +339,7 @@ ol {
 
 .offre summary:hover,
 .offre-lien:hover {
-  color: var(--braise-texte);
+  color: var(--bleu);
 }
 
 .plus {
@@ -351,7 +371,7 @@ ol {
 
 .fleche {
   justify-self: end;
-  color: var(--braise-texte);
+  color: var(--rouge-texte);
 }
 
 .offre-corps {
@@ -480,60 +500,149 @@ ol {
   color: var(--gris-clair);
 }
 
-/* --- Pied de page : l'encre en aplat --- */
+/* --- Pied de page : une grande carte bleue, aux couleurs du logo --- */
 .pied {
-  background: var(--encre);
-  color: var(--papier);
-  padding: 96px var(--pad-x) 120px;
+  padding: 0 12px 12px;
   scroll-margin-top: 0;
 }
 
-.pied-grille,
+.pied-carte {
+  display: grid;
+  gap: clamp(56px, 8vw, 96px);
+  padding: clamp(48px, 7vw, 96px) var(--pad-x) 110px;
+  border-radius: 32px;
+  background: var(--bleu);
+  color: var(--papier);
+}
+
+.pied-haut,
+.pied-colonnes,
 .pied-bas {
+  width: 100%;
   max-width: var(--page);
   margin-inline: auto;
 }
 
-.pied-grille {
+.pied-accroche {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pied-accroche em {
+  font-style: normal;
+  color: var(--jaune);
+}
+
+.pied-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--papier);
+  box-shadow: inset 0 0 0 1px rgba(247, 245, 242, 0.35);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.pastille:hover {
+  box-shadow: inset 0 0 0 1px var(--papier);
+}
+
+.pastille--pleine {
+  background: var(--jaune);
+  color: var(--encre);
+  box-shadow: none;
+}
+
+.pastille--pleine:hover {
+  background: var(--papier);
+  box-shadow: none;
+}
+
+.pied-colonnes {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(247, 245, 242, 0.2);
 }
 
-.label--clair {
-  color: var(--braise);
-}
-
-.pied-texte {
-  max-width: 340px;
-  color: rgba(247, 245, 242, 0.62);
+.pied-label {
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--jaune);
 }
 
 .pied-liste {
   display: grid;
   gap: 8px;
-  color: rgba(247, 245, 242, 0.62);
+  color: rgba(247, 245, 242, 0.75);
 }
 
-.pied a {
+.pied-liste a {
   color: var(--papier);
   transition: color 0.25s ease;
 }
 
-.pied a:hover {
-  color: var(--braise);
+.pied-liste a:hover {
+  color: var(--jaune);
 }
 
 .pied-bas {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: 80px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(247, 245, 242, 0.14);
+  align-items: center;
+  gap: 16px 32px;
   font-size: 13px;
-  color: rgba(247, 245, 242, 0.45);
+  color: rgba(247, 245, 242, 0.7);
+}
+
+/* Le logo garde ses couleurs : posé sur une tuile crème, pas sur le bleu. */
+.pied-logo {
+  display: block;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--papier);
+  transition: transform 0.4s var(--ease);
+}
+
+.pied-logo:hover {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.pied-logo img {
+  width: 56px;
+  height: 56px;
+}
+
+.pied-credit {
+  margin-left: auto;
+}
+
+.pied-credit a {
+  color: var(--papier);
+  transition: color 0.25s ease;
+}
+
+.pied-credit a:hover {
+  color: var(--jaune);
 }
 
 /* --- Le quai : la barre noire qui flotte en bas --- */
@@ -580,8 +689,8 @@ ol {
   display: none;
   align-items: center;
   justify-content: center;
-  background: var(--encre);
-  color: var(--papier);
+  background: var(--bleu);
+  color: var(--jaune);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -630,8 +739,20 @@ ol {
   .points,
   .fondateurs,
   .evenement,
-  .pied-grille {
+  .pied-colonnes {
     grid-template-columns: 1fr;
+  }
+
+  .pied {
+    padding: 0 8px 8px;
+  }
+
+  .pied-carte {
+    border-radius: 24px;
+  }
+
+  .pied-credit {
+    margin-left: 0;
   }
 
   .points {

@@ -117,7 +117,7 @@ export default function Home() {
       {/* Ouverture */}
       <header className="hero">
         <p className="label masque"><span data-monte>Éloquence &amp; théâtre · Pays Basque</span></p>
-        <h1 className="titre-hero masque"><span data-monte>Trouvez votre voix.</span></h1>
+        <h1 className="titre-hero masque"><span data-monte>Trouvez votre <em>voix.</em></span></h1>
         <p className="chapeau masque"><span data-monte>
           L'association Haut et Fort donne les clés de la prise de parole en
           public, à tous les âges.
